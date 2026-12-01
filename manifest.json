@@ -1,0 +1,75 @@
+{
+    "files":  [
+                  {
+                      "path":  "index.html",
+                      "sha256":  "508db3fe317cbf657941a1132b29b32817eb9eb7769b3474515fdb1f9645102c",
+                      "type":  "text/html; charset=utf-8",
+                      "size":  12310
+                  },
+                  {
+                      "path":  "lantern.png",
+                      "sha256":  "3a21958c83bbb28bbb0742a86f2694ee955d25d9fb5a3062ef888a58bd9c91f8",
+                      "type":  "image/png",
+                      "size":  263446
+                  },
+                  {
+                      "path":  "logo.png",
+                      "sha256":  "0fdac0635561455bf5e4fb6d5f38b7228fe5779edb919074df2afa7c08db5b4c",
+                      "type":  "image/png",
+                      "size":  104459
+                  },
+                  {
+                      "path":  "logo_anim.webp",
+                      "sha256":  "b381f6128aedcaa1a3318d8aec370604e67d0fe0173ea2c0d9e3342c649db765",
+                      "type":  "image/webp",
+                      "size":  1309794
+                  },
+                  {
+                      "path":  "fonts/arefruqaa-WwkYxPW1E165rajQKDulKDwNQNAY2e_7.woff2",
+                      "sha256":  "a2d18c431048642fd695211a9466364a3d7287942d701b4f21bce8969ed491ac",
+                      "type":  "font/woff2",
+                      "size":  45936
+                  },
+                  {
+                      "path":  "fonts/arefruqaa-WwkYxPW1E165rajQKDulKDwNQNsY2e_7.woff2",
+                      "sha256":  "9a44777b9e1bd2dc3dd8cbef6163e47f1a0987c59ac8f03a7c0ab9aec1c1abb9",
+                      "type":  "font/woff2",
+                      "size":  1444
+                  },
+                  {
+                      "path":  "fonts/arefruqaa-WwkYxPW1E165rajQKDulKDwNQNUY2Q.woff2",
+                      "sha256":  "da291d8fd9d3404719a6a110fdb6d988c0fea3b10246934edd206bcef8741998",
+                      "type":  "font/woff2",
+                      "size":  14492
+                  },
+                  {
+                      "path":  "fonts/cairo-SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2",
+                      "sha256":  "748022f50c427456ad66031e855349be3448ee1f05a5f1eb59574ebe0c686749",
+                      "type":  "font/woff2",
+                      "size":  30896
+                  },
+                  {
+                      "path":  "fonts/cairo-SLXVc1nY6HkvangtZmpQdkhzfH5lkSscRiyS.woff2",
+                      "sha256":  "82c13cbd1352d76e97c3d335caa912ae68fecdc3949a43cf8d149eb892384c1b",
+                      "type":  "font/woff2",
+                      "size":  33820
+                  },
+                  {
+                      "path":  "fonts/cairo-SLXVc1nY6HkvangtZmpQdkhzfH5lkSscSCyS4J0.woff2",
+                      "sha256":  "da6ada83c3a87c2f0211325dc0a123702e1d4a940958b3e943ac4f37b31d5371",
+                      "type":  "font/woff2",
+                      "size":  16648
+                  },
+                  {
+                      "path":  "fonts/fonts.css",
+                      "sha256":  "b725e9b4e5d5fdf77dd628b2060b3c5311daa71d58a48e7d636b4349855a0d9d",
+                      "type":  "text/css",
+                      "size":  6691
+                  }
+              ],
+    "build":  "2.0",
+    "version":  1,
+    "films":  [
+
+              ]
+}
