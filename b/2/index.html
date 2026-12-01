@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أغاني رمضان</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE: warm, festive, family; a gift you open on your phone at night.
+   IDEA: a fanous (Ramadan lantern) that lights up while a song plays.
+   PICTURE: the playing film itself, framed in gold, with a small swaying lantern by the title.
+   COLOUR and TYPE: night indigo ground, lantern gold, a red accent; Aref Ruqaa title, Cairo body.
+   LAYOUT: title, player, controls, the film list as poster cards, then songs added from the phone. */
+:root{color-scheme:dark;--bg:#120c2e;--bg2:#1c1445;--card:#231a52;--ink:#f6efe0;--mute:#b9b0d6;--gold:#f5b942;--gold2:#ffd98a;--red:#e0475b;--line:#3a2f74}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 60% at 50% 0%,#2b1f66 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:14px 8px 40px}
+header{display:flex;align-items:center;gap:12px}
+header .logo{width:72px;height:72px;flex:none;display:block}
+header .tx{flex:1}
+h1{font:700 clamp(30px,8vw,46px)/1.15 Cairo,system-ui,sans-serif;margin:0;color:var(--gold2);text-align:center}
+.lamp{height:96px;width:auto;flex:none;transform-origin:50% 2%;animation:sway 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(80,220,255,.35));transition:filter .6s}
+.playing .lamp{filter:drop-shadow(0 0 16px rgba(80,220,255,.9))}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.lamp{animation:none}}
+.screen{margin-top:12px;border-radius:16px;padding:4px;background:linear-gradient(135deg,#ffd98a,#a8741c 40%,#f5b942 70%,#7a5210)}
+video{display:block;width:100%;max-height:80vh;background:#000;border-radius:13px;aspect-ratio:16/9;object-fit:contain}
+.now{margin-top:12px;text-align:center}
+.ticker{direction:ltr;overflow:hidden;background:linear-gradient(180deg,#e33a4f,#b81f34);border-radius:12px;margin:0 0 12px;height:48px;display:flex;align-items:center;box-shadow:0 4px 14px rgba(224,71,91,.35)}
+.ticker span{display:inline-block;white-space:nowrap;color:#fff;font:700 19px/1 Cairo,sans-serif;direction:rtl;padding:0 24px;animation:ltr 12s linear infinite}
+@keyframes ltr{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+@media (min-width:860px){@keyframes ltr{from{transform:translateX(-100%)}to{transform:translateX(860px)}}}
+@media (prefers-reduced-motion:reduce){.ticker{justify-content:center}.ticker span{animation:none}}
+.ctrls{display:flex;gap:8px;justify-content:center;direction:ltr;flex-wrap:wrap}
+button{font:600 15px Cairo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,.add:focus-within,.film:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button.on{border-color:var(--gold);color:var(--gold2)}
+.play{background:var(--gold);color:#2a1700;border:0;min-width:64px;font-size:20px}
+h3{font-size:18px;margin:26px 0 10px;color:var(--gold2)}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.film{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;color:var(--ink);text-align:right;padding:0;display:block;width:100%;font-weight:600}
+.film img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
+.film span{display:block;padding:8px 10px 10px;font-size:14px;line-height:1.35}
+.film i{position:absolute;top:8px;left:8px;font-style:normal;font-size:12px;background:rgba(0,0,0,.65);border-radius:999px;padding:1px 8px}
+.film.cur{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.add{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 6px;background:var(--red);color:#fff;border-radius:16px;min-height:52px;font-weight:700;font-size:16px;cursor:pointer}
+.add input{position:absolute;opacity:0;width:1px;height:1px}
+.hint{color:var(--mute);font-size:13px;margin:0 0 10px;text-align:center}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.song{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 6px}
+.song.cur{border-color:var(--gold)}
+.song .t{flex:1;cursor:pointer;padding:8px 4px;overflow-wrap:anywhere}
+.song button{background:transparent;border-color:transparent;color:var(--mute);min-width:40px;padding:0 8px}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--ink);font-weight:700;font-size:16px}
+footer img{width:84px;height:84px;display:block}
+footer small{color:var(--mute);font-weight:400;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<header>
+  <img class="logo" src="logo_anim.webp" alt="لوجو Bird Eyes">
+  <div class="tx"><h1>أغاني رمضان</h1></div>
+  <img class="lamp" src="lantern.png" alt="">
+</header>
+
+<div class="screen"><video id="v" playsinline controls preload="metadata" poster="v/s1.jpg"></video></div>
+
+<div class="now">
+  <div class="ticker" aria-label="إنتاج شركة Bird Eyes Digital AI Agency 2027"><span>إنتاج شركة Bird Eyes Digital AI Agency 2027</span></div>
+  <div class="ctrls">
+    <button id="shuf" aria-label="عشوائي" title="عشوائي">🔀</button>
+    <button id="prev" aria-label="السابق">⏮</button>
+    <button id="play" class="play" aria-label="تشغيل">▶</button>
+    <button id="next" aria-label="التالي">⏭</button>
+    <button id="rep" aria-label="تكرار" title="تكرار">🔁</button>
+  </div>
+</div>
+
+<h3>أفلام وأغاني رمضان</h3>
+<div class="films" id="films"></div>
+
+
+<footer><img src="logo.png" alt="لوجو Bird Eyes"><div>Bird Eyes Digital AI Agency</div><small>كل سنة وإنتم طيبين 🌙</small></footer>
+</div>
+<script>
+/* UPDATER: separate block, so a bug in the player code below can never stop it.
+   Checks GitHub Pages for a newer page bundle and new films; everything falls back silently when offline. */
+(()=>{
+const UPD='https://ahmedke2kkkk.github.io/ramadan-app-updates/',BUILD='2.0';
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async buf=>hex(await crypto.subtle.digest('SHA-256',buf));
+const getJ=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;return r};
+const sw=navigator.serviceWorker;
+const tell=async m=>{try{const reg=await sw.ready;reg.active&&reg.active.postMessage(m)}catch(e){}};
+async function state(){try{const r=await (await caches.open('upd-meta')).match('/state');return r?await r.json():{}}catch(e){return {}}}
+async function bundle(m){
+  const s=await state(),known=Math.max(+s.pending||0,+s.trial||0,+s.good||0);
+  if(!(m.version>known)||m.build!==BUILD)return;
+  const name='upd-'+m.version;
+  try{
+    await caches.delete(name);const c=await caches.open(name);
+    for(const f of m.files){
+      const r=await getJ(UPD+'b/'+m.version+'/'+f.path);const buf=await r.arrayBuffer();
+      if(buf.byteLength!==f.size||await sha(buf)!==f.sha256)throw 0;
+      await c.put('/'+f.path,new Response(buf,{headers:{'content-type':f.type||r.headers.get('content-type')||'application/octet-stream'}}));
+    }
+    if(!(await c.match('/index.html')))throw 0;
+    await tell({t:'pending',v:String(m.version)});   // applied the next time the app opens
+  }catch(e){try{await caches.delete(name)}catch(_){}}
+}
+const idb=()=>new Promise((ok,no)=>{const q=indexedDB.open('films',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const tx=(d,mode,fn)=>new Promise((ok,no)=>{const t=d.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)});
+function show(rec){const f={name:rec.name,len:rec.len||'',blob:rec.blob,poster:rec.poster?URL.createObjectURL(rec.poster):'logo.png',id:rec.id};
+  const go=()=>window.__addFilm?window.__addFilm(f):setTimeout(go,300);go()}
+async function filmsSync(m){
+  const d=await idb(),have=await tx(d,'readonly',s=>s.getAll());
+  have.forEach(show);
+  const ids=new Set(have.map(x=>x.id));
+  for(const f of (m&&m.films)||[]){
+    if(ids.has(f.id))continue;
+    try{
+      const r=await getJ(UPD+f.file),blob=await r.blob();
+      if(blob.size!==f.size)throw 0;
+      if(f.sha256&&await sha(await blob.arrayBuffer())!==f.sha256)throw 0;
+      let poster=null;try{poster=await (await getJ(UPD+f.poster)).blob()}catch(e){}
+      const rec={id:f.id,name:f.name,len:f.len,blob:new Blob([blob],{type:'video/mp4'}),poster};
+      await tx(d,'readwrite',s=>s.put(rec));   // saved only when fully downloaded and verified
+      show(rec);
+    }catch(e){}
+  }
+}
+async function run(){
+  let m=null;
+  if(navigator.onLine){try{m=await (await getJ(UPD+'manifest.json?t='+Date.now())).json()}catch(e){}}
+  try{await filmsSync(m)}catch(e){}
+  if(m&&sw){try{await bundle(m)}catch(e){}}
+}
+window.addEventListener('load',()=>{
+  if(sw)sw.register('sw.js').catch(()=>{});
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  setTimeout(()=>tell({t:window.__ok?'ready':'bad'}),5000);
+  setTimeout(()=>{if(!window.__ok&&sw&&!sessionStorage.getItem('rb')){sessionStorage.setItem('rb','1');location.reload()}},5200);
+  setTimeout(run,1500);
+});
+})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const v=$('v'),app=$('app');
+const films=[
+ ['رمضان جانا','s1','1:52'],['حكيم','s2','1:52'],['رمضان القاهرة القديمة 1940','s3','1:56'],
+ ['رمضان بوابة بين القصرين','s4','1:43'],['ريلز رمضان قبل الفطار','s5','1:19'],['ليلة في القاهرة القديمة','s6','1:43'],
+ ['رمضان زمان (1)','s7','2:00'],['رمضان زمان (2)','s8','2:01'],['رمضان زمان (3)','s9','3:02']
+].map(([name,f,len])=>({name,src:'v/'+f+'.mp4',poster:'v/'+f+'.jpg',len}));
+let mine=[],queue=films,idx=-1,shuffle=false,repeat=false,db=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(){
+  $('films').innerHTML=films.map((f,i)=>`<button class="film${queue===films&&i===idx?' cur':''}" data-f="${i}"><img src="${f.poster}" alt="" loading="lazy"><i>${f.len}</i><span>${esc(f.name)}</span></button>`).join('');
+}
+function load(q,i,auto=true){
+  if(!q.length)return;queue=q;idx=(i+q.length)%q.length;const s=q[idx];
+  if(!s.src)s.src=URL.createObjectURL(s.blob);
+  v.poster=s.poster||'logo.png';v.src=s.src;
+  if(auto)v.play().catch(()=>{});
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:'أغاني رمضان',artwork:[{src:s.poster||'logo.png'}]})}catch(e){}
+  render();
+}
+const nextI=()=>{if(shuffle&&queue.length>1){let n;do{n=Math.floor(Math.random()*queue.length)}while(n===idx);return n}return idx+1};
+$('play').onclick=()=>{if(idx<0)return load(films,0);v.paused?v.play().catch(()=>{}):v.pause()};
+$('next').onclick=()=>load(queue,nextI());
+$('prev').onclick=()=>{if(v.currentTime>3)v.currentTime=0;else load(queue,idx-1)};
+$('shuf').onclick=e=>{shuffle=!shuffle;e.currentTarget.classList.toggle('on',shuffle)};
+$('rep').onclick=e=>{repeat=!repeat;e.currentTarget.classList.toggle('on',repeat)};
+v.onplay=()=>{app.classList.add('playing');$('play').textContent='⏸'};
+v.onpause=()=>{app.classList.remove('playing');$('play').textContent='▶'};
+v.onended=()=>{if(repeat)load(queue,idx);else load(queue,nextI())};
+try{navigator.mediaSession.setActionHandler('nexttrack',()=>load(queue,nextI()));navigator.mediaSession.setActionHandler('previoustrack',()=>load(queue,idx-1))}catch(e){}
+
+$('films').onclick=e=>{const b=e.target.closest('[data-f]');if(b){load(films,+b.dataset.f);window.scrollTo({top:0,behavior:'smooth'})}};
+render();
+window.__addFilm=f=>{if(!films.some(x=>x.id&&x.id===f.id)){films.push(f);render()}};
+window.__ok=1;
+}
+</script>
+</body>
+</html>
