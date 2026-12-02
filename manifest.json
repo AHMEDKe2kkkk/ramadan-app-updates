@@ -2,9 +2,9 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "sha256":  "508db3fe317cbf657941a1132b29b32817eb9eb7769b3474515fdb1f9645102c",
+                      "sha256":  "2c22841b9d3f3ac46cd8147ee2e1109fac6bc7ffb404a8fe5d7ad5284a55ac87",
                       "type":  "text/html; charset=utf-8",
-                      "size":  12310
+                      "size":  12293
                   },
                   {
                       "path":  "lantern.png",
@@ -68,7 +68,7 @@
                   }
               ],
     "build":  "2.0",
-    "version":  2,
+    "version":  3,
     "films":  [
 
               ]
