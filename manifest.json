@@ -2,9 +2,9 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "sha256":  "508db3fe317cbf657941a1132b29b32817eb9eb7769b3474515fdb1f9645102c",
+                      "sha256":  "34101fbc1085a917024cdec56dd39b8db4e24b9d8e74edef2ae1a5df7c77917f",
                       "type":  "text/html; charset=utf-8",
-                      "size":  12310
+                      "size":  16380
                   },
                   {
                       "path":  "lantern.png",
@@ -68,8 +68,34 @@
                   }
               ],
     "build":  "2.0",
-    "version":  4,
+    "version":  5,
     "films":  [
-
+                  {
+                      "id":  "ramadan-gana",
+                      "name":  "رمضان جانا 2027",
+                      "size":  6575565,
+                      "poster":  "films/ramadan-gana.jpg",
+                      "sha256":  "15eb51c3dee8875ebd1af66aee290d1caed31e529fbcb8598b99ce4af6c084bb",
+                      "len":  "1:50",
+                      "file":  "films/ramadan-gana.mp4"
+                  },
+                  {
+                      "id":  "hakim",
+                      "name":  "حكيم 2027",
+                      "size":  6585650,
+                      "poster":  "films/hakim.jpg",
+                      "sha256":  "6dcb0b1ce3e0051695a99be3b11d21b6186f8a98ef86b0389fcda15ac1670ef8",
+                      "len":  "1:50",
+                      "file":  "films/hakim.mp4"
+                  },
+                  {
+                      "id":  "tatr",
+                      "name":  "تتر",
+                      "size":  6614306,
+                      "poster":  "films/tatr.jpg",
+                      "sha256":  "ac7beda86c3fa6b3326f775d1c773c4cb57c3f8096eae28c8c806971cf09c877",
+                      "len":  "1:50",
+                      "file":  "films/tatr.mp4"
+                  }
               ]
 }

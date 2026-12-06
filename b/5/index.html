@@ -54,6 +54,21 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .song button{background:transparent;border-color:transparent;color:var(--mute);min-width:40px;padding:0 8px}
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--ink);font-weight:700;font-size:16px}
 footer img{width:84px;height:84px;display:block}
+.about-btn{background:var(--gold);color:#2a1700;border:0;border-radius:14px;min-height:46px;padding:0 26px;font-size:16px;font-weight:700}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,6,30,.78)}
+.modal[hidden]{display:none}
+.modal .box{position:relative;width:100%;max-width:560px;max-height:84vh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg2),var(--card));border:1px solid var(--gold);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.modal .x{position:absolute;top:8px;left:8px;z-index:2;width:44px;height:44px;border-radius:50%;padding:0;font-size:18px;background:var(--card);border:1px solid var(--line)}
+.modal .body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 20px 24px;font-size:15px;line-height:1.8;text-align:right;outline:0}
+.modal h2{font-size:24px;margin:0 0 8px;padding-left:44px;color:var(--gold2)}
+.modal h4{font-size:17px;margin:16px 0 4px;color:var(--gold2)}
+.modal p{margin:0 0 8px}
+.modal ul{display:block;list-style:disc;padding:0 20px 0 0;margin:0}
+.modal li{margin-bottom:4px}
+.modal .lnk{display:inline-block;color:var(--gold2);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+.modal .wa{background:var(--red);color:#fff;border-color:transparent}
+.modal .ceo{margin-top:14px;color:var(--mute);font-weight:600}
+body.lock{overflow:hidden}
 footer small{color:var(--mute);font-weight:400;font-size:13px}
 </style>
 </head>
@@ -68,7 +83,7 @@ footer small{color:var(--mute);font-weight:400;font-size:13px}
 <div class="screen"><video id="v" playsinline controls preload="metadata" poster="v/s1.jpg"></video></div>
 
 <div class="now">
-  <div class="ticker" aria-label="إنتاج شركة Bird Eyes Digital AI Agency 2027"><span>إنتاج شركة Bird Eyes Digital AI Agency 2027</span></div>
+  <div class="ticker" aria-label="إنتاج شركة بيرد آيز للتسويق الرقمي بالذكاء الاصطناعي 2027"><span>إنتاج شركة بيرد آيز للتسويق الرقمي بالذكاء الاصطناعي 2027</span></div>
   <div class="ctrls">
     <button id="shuf" aria-label="عشوائي" title="عشوائي">🔀</button>
     <button id="prev" aria-label="السابق">⏮</button>
@@ -82,7 +97,32 @@ footer small{color:var(--mute);font-weight:400;font-size:13px}
 <div class="films" id="films"></div>
 
 
-<footer><img src="logo.png" alt="لوجو Bird Eyes"><div>Bird Eyes Digital AI Agency</div><small>تجربة تحديث</small></footer>
+<footer><img src="logo_anim.webp" alt="لوجو Bird Eyes"><button type="button" id="aboutBtn" class="about-btn" aria-haspopup="dialog">عن بيرد آيز</button><div>Bird Eyes Digital AI Agency</div><small>كل سنة وإنتم طيبين 🌙</small></footer>
+
+<div class="modal" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutT" hidden>
+  <div class="box">
+    <button type="button" class="x" id="aboutX" aria-label="إغلاق">✕</button>
+    <div class="body" id="aboutBody" tabindex="0">
+      <h2 id="aboutT">عن بيرد آيز</h2>
+      <p>بيرد آيز للتسويق الرقمي بالذكاء الاصطناعي، تأسست في ديسمبر 2020، وهي وكالة تسويق رقمي متخصصة في دمج الذكاء الاصطناعي في كل مراحل نمو الأعمال.</p>
+      <h4>خدماتنا:</h4>
+      <ul>
+        <li>إدارة الحملات الإعلانية على فيسبوك وإنستجرام وجوجل وتيك توك في مصر والكويت والسعودية والإمارات.</li>
+        <li>تصميم وبناء المواقع والمتاجر الإلكترونية.</li>
+        <li>تطوير تطبيقات الموبايل.</li>
+        <li>روبوتات الرد الآلي بالذكاء الاصطناعي على واتساب وماسنجر وإنستجرام.</li>
+        <li>موظفين رقميين بالذكاء الاصطناعي (AI Agents) لخدمة العملاء والمبيعات.</li>
+        <li>إنتاج الصور والفيديوهات الإعلانية بالذكاء الاصطناعي.</li>
+      </ul>
+      <h4>فريقنا:</h4>
+      <p>يعمل معنا يومياً فريق من 10 موظفين رقميين بالذكاء الاصطناعي، بيساعدونا نقدّم شغل أسرع وجودة أعلى لعملائنا.</p>
+      <h4>للتواصل:</h4>
+      <p><a class="lnk" href="tel:+201229074373">📞 <bdi dir="ltr">+20 122 907 4373</bdi></a></p>
+      <p><a class="lnk wa" href="https://wa.me/201229074373" target="_blank" rel="noopener">💬 واتساب: <bdi dir="ltr">+20 122 907 4373</bdi></a></p>
+      <p class="ceo">المدير التنفيذي: أحمد عبد اللطيف خاطر</p>
+    </div>
+  </div>
+</div>
 </div>
 <script>
 /* UPDATER: separate block, so a bug in the player code below can never stop it.
@@ -183,6 +223,14 @@ try{navigator.mediaSession.setActionHandler('nexttrack',()=>load(queue,nextI()))
 $('films').onclick=e=>{const b=e.target.closest('[data-f]');if(b){load(films,+b.dataset.f);window.scrollTo({top:0,behavior:'smooth'})}};
 render();
 window.__addFilm=f=>{if(!films.some(x=>x.id&&x.id===f.id)){films.push(f);render()}};
+{
+const m=$('about'),btn=$('aboutBtn');
+const close=()=>{m.hidden=true;document.body.classList.remove('lock');btn.focus()};
+btn.onclick=()=>{m.hidden=false;document.body.classList.add('lock');$('aboutBody').scrollTop=0;$('aboutX').focus()};
+$('aboutX').onclick=close;
+m.onclick=e=>{if(e.target===m)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+}
 window.__ok=1;
 }
 </script>
