@@ -24,21 +24,21 @@ h1{font:700 clamp(30px,8vw,46px)/1.15 Cairo,system-ui,sans-serif;margin:0;color:
 .playing .lamp{filter:drop-shadow(0 0 16px rgba(80,220,255,.9))}
 @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @media (prefers-reduced-motion:reduce){.lamp{animation:none}}
-.screen{margin-top:12px;border-radius:16px;padding:4px;background:linear-gradient(135deg,#ffd98a,#a8741c 40%,#f5b942 70%,#7a5210)}
+.screen{margin:12px -6px 0;border-radius:16px;padding:4px;background:linear-gradient(135deg,#ffd98a,#a8741c 40%,#f5b942 70%,#7a5210)}
 video{display:block;width:100%;max-height:80vh;background:#000;border-radius:13px;aspect-ratio:16/9;object-fit:contain}
 .now{margin-top:12px;text-align:center}
 .ticker{direction:ltr;overflow:hidden;background:linear-gradient(180deg,#e33a4f,#b81f34);border-radius:12px;margin:0 0 12px;height:48px;display:flex;align-items:center;box-shadow:0 4px 14px rgba(224,71,91,.35)}
-.ticker span{display:inline-block;white-space:nowrap;color:#fff;font:700 19px/1 Cairo,sans-serif;direction:rtl;padding:0 24px;animation:ltr 12s linear infinite}
+.ticker span{display:inline-block;flex:none;white-space:nowrap;color:#fff;font:700 19px/1 Cairo,sans-serif;direction:rtl;padding:0 24px;animation:ltr 14s linear infinite}
 @keyframes ltr{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
 @media (min-width:860px){@keyframes ltr{from{transform:translateX(-100%)}to{transform:translateX(860px)}}}
-@media (prefers-reduced-motion:reduce){.ticker{justify-content:center}.ticker span{animation:none}}
+@media (prefers-reduced-motion:reduce){.ticker{justify-content:center;height:auto;min-height:48px;padding:8px 0}.ticker span{animation:none;flex:1 1 auto;white-space:normal;text-align:center;line-height:1.5}}
 .ctrls{display:flex;gap:8px;justify-content:center;direction:ltr;flex-wrap:wrap}
 button{font:600 15px Cairo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
 button:focus-visible,.add:focus-within,.film:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 button.on{border-color:var(--gold);color:var(--gold2)}
 .play{background:var(--gold);color:#2a1700;border:0;min-width:64px;font-size:20px}
 h3{font-size:18px;margin:26px 0 10px;color:var(--gold2)}
-.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.films{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .film{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;color:var(--ink);text-align:right;padding:0;display:block;width:100%;font-weight:600}
 .film img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
 .film span{display:block;padding:8px 10px 10px;font-size:14px;line-height:1.35}
@@ -54,6 +54,24 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .song button{background:transparent;border-color:transparent;color:var(--mute);min-width:40px;padding:0 8px}
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--ink);font-weight:700;font-size:16px}
 footer img{width:84px;height:84px;display:block}
+.about-btn{background:var(--gold);color:#2a1700;border:0;border-radius:14px;min-height:46px;padding:0 26px;font-size:16px;font-weight:700}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,6,30,.78)}
+.modal[hidden]{display:none}
+.modal .box{position:relative;width:100%;max-width:560px;max-height:84vh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg2),var(--card));border:1px solid var(--gold);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.modal .x{position:absolute;top:8px;left:8px;z-index:2;width:44px;height:44px;border-radius:50%;padding:0;font-size:18px;background:var(--card);border:1px solid var(--line)}
+.modal .body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 20px 24px;font-size:15px;line-height:1.8;text-align:right;outline:0}
+.modal .head{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding-left:44px}
+.modal .me{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 0 2px rgba(245,185,66,.25)}
+.modal h2{font-size:24px;margin:0;color:var(--gold2)}
+.modal h4{font-size:17px;margin:16px 0 4px;color:var(--gold2)}
+.modal p{margin:0 0 8px}
+.modal ul{display:block;list-style:disc;padding:0 20px 0 0;margin:0}
+.modal li{margin-bottom:4px}
+.modal .lnk{display:inline-block;color:var(--gold2);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+.modal .wa{background:var(--red);color:#fff;border-color:transparent}
+.modal .ceo{margin-top:14px;color:var(--mute);font-weight:600;line-height:1.6}
+.modal .ceo strong{color:var(--ink);font-size:16px}
+body.lock{overflow:hidden}
 footer small{color:var(--mute);font-weight:400;font-size:13px}
 </style>
 </head>
@@ -68,7 +86,7 @@ footer small{color:var(--mute);font-weight:400;font-size:13px}
 <div class="screen"><video id="v" playsinline controls preload="metadata" poster="v/s1.jpg"></video></div>
 
 <div class="now">
-  <div class="ticker" aria-label="إنتاج شركة Bird Eyes Digital AI Agency 2027"><span>إنتاج شركة Bird Eyes Digital AI Agency 2027</span></div>
+  <div class="ticker" aria-label="إنتاج شركة بيرد آيز للتسويق الرقمي بالذكاء الاصطناعي 2027"><span>إنتاج شركة بيرد آيز للتسويق الرقمي بالذكاء الاصطناعي 2027</span></div>
   <div class="ctrls">
     <button id="shuf" aria-label="عشوائي" title="عشوائي">🔀</button>
     <button id="prev" aria-label="السابق">⏮</button>
@@ -78,11 +96,50 @@ footer small{color:var(--mute);font-weight:400;font-size:13px}
   </div>
 </div>
 
-<h3>أفلام وأغاني رمضان</h3>
 <div class="films" id="films"></div>
 
 
-<footer><img src="logo.png" alt="لوجو Bird Eyes"><div>Bird Eyes Digital AI Agency</div><small>كل سنة وإنتم طيبين 🌙</small></footer>
+<footer><img src="logo_anim.webp" alt="لوجو Bird Eyes"><button type="button" id="aboutBtn" class="about-btn" aria-haspopup="dialog">عن بيرد آيز</button><div>Bird Eyes Digital AI Agency</div><div>أحمد عبد اللطيف خاطر</div><small>كل سنة وإنتم طيبين 🌙</small></footer>
+
+<div class="modal" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutT" hidden>
+  <div class="box">
+    <button type="button" class="x" id="aboutX" aria-label="إغلاق">✕</button>
+    <div class="body" id="aboutBody" tabindex="0">
+      <div class="head"><img class="me" src="assets/ahmed.jpg" alt="أحمد عبد اللطيف خاطر" width="600" height="600"><h2 id="aboutT">عن بيرد آيز</h2></div>
+      <p>بيرد آيز للتسويق الرقمي بالذكاء الاصطناعي، تأسست في ديسمبر 2020، وهي وكالة تسويق رقمي متخصصة في دمج الذكاء الاصطناعي في كل مراحل نمو الأعمال.</p>
+      <h4>خدماتنا:</h4>
+      <ul>
+        <li>إدارة الحملات الإعلانية على جوجل ويوتيوب وفيسبوك وإنستجرام وتيك توك وواتساب وسناب شات، في مصر والكويت والسعودية والإمارات.</li>
+        <li>تصميم وبناء المواقع والمتاجر الإلكترونية.</li>
+        <li>تطوير تطبيقات الموبايل.</li>
+        <li>موظفين رقميين بالذكاء الاصطناعي يردّوا على عملائك في واتساب وماسنجر وإنستجرام والإيميل على مدار الساعة.</li>
+        <li>موظف رقمي لبناء المواقع والتطبيقات بسرعة وجودة عالية.</li>
+        <li>موظف رقمي لإنتاج الصور والفيديوهات الإعلانية بالذكاء الاصطناعي.</li>
+      </ul>
+      <h4>فريقنا:</h4>
+      <p>يعمل معنا أكثر من 10 موظفين رقميين بالذكاء الاصطناعي، بيساعدونا نسلّم شغل أسرع وبجودة أعلى لعملائنا الكرام في مصر ودول الخليج.</p>
+      <h4>شهاداتنا:</h4>
+      <p>مؤسس الشركة حاصل على 8 شهادات معتمدة من Google:</p>
+      <ul class="certs">
+        <li>Google Ads Search</li>
+        <li>Google Ads Display</li>
+        <li>Google Ads Video</li>
+        <li>Google Ads Creative</li>
+        <li>Google Ads Measurement</li>
+        <li>Performance Max</li>
+        <li>Google Shopping Ads</li>
+        <li>Google Analytics</li>
+      </ul>
+      <h4>قريباً:</h4>
+      <p>استوفينا متطلبات الأداء والشهادات في برنامج شركاء Google، وقريباً نحصل على شارة الشريك المعتمد.</p>
+      <h4>للتواصل:</h4>
+      <p><a class="lnk" href="tel:+201229074373">📞 <bdi dir="ltr">+20 122 907 4373</bdi></a></p>
+      <p><a class="lnk wa" href="https://wa.me/201229074373" target="_blank" rel="noopener">💬 واتساب: <bdi dir="ltr">+20 122 907 4373</bdi></a></p>
+      <p><a class="lnk" href="tel:+201026541253">📞 <bdi dir="ltr">+20 10 26541253</bdi></a></p>
+      <p class="ceo">المدير التنفيذي<br><strong>أحمد عبد اللطيف خاطر</strong></p>
+    </div>
+  </div>
+</div>
 </div>
 <script>
 /* UPDATER: separate block, so a bug in the player code below can never stop it.
@@ -183,6 +240,14 @@ try{navigator.mediaSession.setActionHandler('nexttrack',()=>load(queue,nextI()))
 $('films').onclick=e=>{const b=e.target.closest('[data-f]');if(b){load(films,+b.dataset.f);window.scrollTo({top:0,behavior:'smooth'})}};
 render();
 window.__addFilm=f=>{if(!films.some(x=>x.id&&x.id===f.id)){films.push(f);render()}};
+{
+const m=$('about'),btn=$('aboutBtn');
+const close=()=>{m.hidden=true;document.body.classList.remove('lock');btn.focus()};
+btn.onclick=()=>{m.hidden=false;document.body.classList.add('lock');$('aboutX').focus({preventScroll:true});requestAnimationFrame(()=>{$('aboutBody').scrollTop=0})};
+$('aboutX').onclick=close;
+m.onclick=e=>{if(e.target===m)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+}
 window.__ok=1;
 }
 </script>

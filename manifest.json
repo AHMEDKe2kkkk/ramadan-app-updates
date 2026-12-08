@@ -2,9 +2,9 @@
     "files":  [
                   {
                       "path":  "index.html",
-                      "sha256":  "34101fbc1085a917024cdec56dd39b8db4e24b9d8e74edef2ae1a5df7c77917f",
+                      "sha256":  "73d228cbf2e667f896f576ce36e3a363468710c2fd35267c83bd0d60868d36f7",
                       "type":  "text/html; charset=utf-8",
-                      "size":  16380
+                      "size":  17921
                   },
                   {
                       "path":  "lantern.png",
@@ -23,6 +23,12 @@
                       "sha256":  "b381f6128aedcaa1a3318d8aec370604e67d0fe0173ea2c0d9e3342c649db765",
                       "type":  "image/webp",
                       "size":  1309794
+                  },
+                  {
+                      "path":  "assets/ahmed.jpg",
+                      "sha256":  "18c7062c50048fafa62f04b9f8e53c12d0374085e2cf27b8977780f8372a20a3",
+                      "type":  "image/jpeg",
+                      "size":  35805
                   },
                   {
                       "path":  "fonts/arefruqaa-WwkYxPW1E165rajQKDulKDwNQNAY2e_7.woff2",
@@ -68,7 +74,7 @@
                   }
               ],
     "build":  "2.0",
-    "version":  5,
+    "version":  6,
     "films":  [
                   {
                       "id":  "ramadan-gana",
