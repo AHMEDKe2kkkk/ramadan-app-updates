@@ -108,7 +108,7 @@
             "name": "الناس حكيم",
             "len": "3:39",
             "file": "films/s13.mp4",
-            "poster": "films/s13.jpg",
+            "poster": "films/s13-p2.jpg",
             "size": 14710884,
             "sha256": "a3def81ea1ec1e4dfefa56d6152d75c4ca719462363156a05b4b0a50dbf2303d"
         },
@@ -117,7 +117,7 @@
             "name": "إفطار مصر 1930",
             "len": "2:14",
             "file": "films/s14.mp4",
-            "poster": "films/s14.jpg",
+            "poster": "films/s14-p2.jpg",
             "size": 8873304,
             "sha256": "badda06fb9c355c929d7b954b21fb5211d7e779a0c93ea5e05df11a8f697bbdd"
         },
@@ -126,7 +126,7 @@
             "name": "رمضان بين القصرين",
             "len": "2:24",
             "file": "films/s15.mp4",
-            "poster": "films/s15.jpg",
+            "poster": "films/s15-p2.jpg",
             "size": 9656241,
             "sha256": "e0ac042a7f512b4481131b5038afe7e9fb24b119f7eb36177005b4cf6d1e6b74"
         },
@@ -135,7 +135,7 @@
             "name": "تتر 2",
             "len": "1:50",
             "file": "films/s16.mp4",
-            "poster": "films/s16.jpg",
+            "poster": "films/s16-p2.jpg",
             "size": 7413690,
             "sha256": "36b21595acd4a297fbd1499ad3b55f3d9aa32fa386d9d9ac1383cea7d09917fd"
         },
@@ -144,7 +144,7 @@
             "name": "رمضان جانا - القصرين",
             "len": "3:10",
             "file": "films/s17.mp4",
-            "poster": "films/s17.jpg",
+            "poster": "films/s17-p2.jpg",
             "size": 12901687,
             "sha256": "a9cac4eea2a5cf5da6740fc8fa292814fa12d798e4eb1db75cba9771f07d50c9"
         },
@@ -153,7 +153,7 @@
             "name": "رمضان بوابة الحلواني",
             "len": "4:00",
             "file": "films/s18.mp4",
-            "poster": "films/s18.jpg",
+            "poster": "films/s18-p2.jpg",
             "size": 14681448,
             "sha256": "f78b1e6755cc461ca5e1dd77b352c5c026f027c08790208d576de574c41ad7bb"
         },
@@ -162,7 +162,7 @@
             "name": "رمضان بين القصرين 2",
             "len": "3:10",
             "file": "films/s19.mp4",
-            "poster": "films/s19.jpg",
+            "poster": "films/s19-p2.jpg",
             "size": 12916573,
             "sha256": "5508fe2505307b364fa5406d14d25126d72ad233a495a447a1bac787c10fae1c"
         },
@@ -171,7 +171,7 @@
             "name": "رمضان جانا - القاهرة 1930",
             "len": "2:24",
             "file": "films/s20.mp4",
-            "poster": "films/s20.jpg",
+            "poster": "films/s20-p2.jpg",
             "size": 9649231,
             "sha256": "7e127a8aa42e99090124294c367fdea501796a46432d51eedd1a3e9b0c302932"
         },
@@ -180,7 +180,7 @@
             "name": "رمضان في القصرين",
             "len": "2:42",
             "file": "films/s21.mp4",
-            "poster": "films/s21.jpg",
+            "poster": "films/s21-p2.jpg",
             "size": 10866346,
             "sha256": "16ed60564cd57c10c9692612337c9ded8842d120cdd0b38eb11774b1b4886c8c"
         },
